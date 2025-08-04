@@ -1,53 +1,62 @@
-const products = [
-  {
-    name: "Smartphone X10",
-    price: 19999,
-    image: "1.jpg",
-    desc: "6.5-inch display, 128GB storage, 48MP camera"
-  },
-  {
-    name: "Wireless Headphones",
-    price: 2999,
-    image: "YT.jpg",
-    desc: "Bluetooth 5.0, 20hr battery life"
-  },
-  {
-    name: "Smart Watch",
-    price: 4999,
-    image: "KR.jpg",
-    desc: "Fitness tracking, call alerts, waterproof"
-  },
-  {
-    name: "Laptop Pro 15",
-    price: 58999,
-    image: "Laptop-pic-scaled.jpg",
-    desc: "15.6-inch, i5 processor, 8GB RAM"
+// script.js
+
+window.onload = function () {
+  const products = [
+    {
+      name: 'Wireless Headphones',
+      description: 'Noise-cancelling over-ear headphones.',
+      image: '1.jpg'
+    },
+    {
+      name: 'Smartphone',
+      description: 'Latest 5G smartphone with AMOLED display.',
+      image: 'KR.jpg'
+    },
+    {
+      name: 'Gaming Laptop',
+      description: 'High performance RTX-powered gaming laptop.',
+      image: 'YT.jpg'
+    }
+  ];
+
+  const productList = document.getElementById("product-list");
+  const cartLink = document.getElementById("cart-link");
+
+  // Get cart from localStorage
+  let cart = JSON.parse(localStorage.getItem("electroCartItems")) || [];
+
+  function updateCartUI() {
+    if (cartLink) {
+      cartLink.innerHTML = `Cart (${cart.length})`;
+    }
   }
-];
 
-const cartCount = document.getElementById("cart-link");
-let cart = [];
+  function addToCart(product) {
+    cart.push(product);
+    localStorage.setItem("electroCartItems", JSON.stringify(cart));
+    updateCartUI();
+  }
 
-function renderProducts() {
-  const list = document.getElementById("product-list");
-  products.forEach((p, index) => {
+  function createProductCard(product) {
     const div = document.createElement("div");
     div.className = "product";
     div.innerHTML = `
-      <img src="${p.image}" alt="${p.name}" />
-      <h3>${p.name}</h3>
-      <p>${p.desc}</p>
-      <p><strong>₹${p.price}</strong></p>
-      <button onclick="addToCart(${index})">Add to Cart</button>
+      <img src="${product.image}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+      <button>Add to Cart</button>
     `;
-    list.appendChild(div);
-  });
-}
+    const button = div.querySelector("button");
+    button.addEventListener("click", () => addToCart(product));
+    return div;
+  }
 
-function addToCart(index) {
-  cart.push(products[index]);
-  cartCount.textContent = `Cart (${cart.length})`;
-  alert(`${products[index].name} added to cart!`);
-}
+  if (productList) {
+    products.forEach((product) => {
+      const card = createProductCard(product);
+      productList.appendChild(card);
+    });
+  }
 
-renderProducts();
+  updateCartUI();
+};

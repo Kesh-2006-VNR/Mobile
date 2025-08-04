@@ -1,0 +1,197 @@
+/* shop.css - Styles for ElectroCart Shop Page */
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #f0f4f8, #eaf0ff);
+  color: #2d3436;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 30px;
+  background: linear-gradient(to right, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 24px;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 6px 10px;
+  position: relative;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  color: #ff6a00;
+  background: rgba(255, 255, 255, 0.05);
+  text-shadow: 0 0 6px rgba(255, 106, 0, 0.3);
+}
+
+#cart-link {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 4rem 2rem;
+  flex-grow: 1;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container h2 {
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #1e272e;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  position: relative;
+}
+
+.container h2::after {
+  content: '';
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  border-radius: 4px;
+  margin: 1rem auto 0;
+  display: block;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2.5rem;
+}
+
+.product {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.product:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2),
+              0 0 20px rgba(255,106,0,0.25);
+}
+
+.product img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  transition: transform 0.4s ease, filter 0.3s ease;
+  will-change: transform;
+}
+
+.product img:hover {
+  transform: scale(1.06) rotateX(2deg);
+  filter: drop-shadow(0 0 12px rgba(255,106,0,0.3));
+}
+
+.product h3 {
+  font-size: 22px;
+  color: #2d3436;
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+
+.product p {
+  font-size: 15px;
+  color: #636e72;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.product button {
+  background: linear-gradient(to right, #f83600, #f9d423);
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.product button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+  z-index: 0;
+}
+
+.product button:hover::after {
+  left: 200%;
+}
+
+.product button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+footer {
+  background: #f1f2f6;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-top: auto;
+  border-top: 1px solid #ccc;
+}
